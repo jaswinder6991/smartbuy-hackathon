@@ -128,8 +128,7 @@ with tab_signal:
             st.write("📋 Fetching CFTC COT (smart money positioning)...")
             cot_data = fetch_cot(commodity)
 
-            st.write("📰 Fetching Cala.ai market intelligence...")
-            cala_news = cala.get_commodity_news(commodity) if cala.is_configured() else None
+            cala_news = None  # covered by Cala signal extractor below
 
             st.write("🧮 Computing market signals...")
             signals = compute_signals(market_data, cot_data)

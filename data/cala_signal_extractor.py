@@ -107,12 +107,6 @@ def extract_cala_signals(commodity: str, cala_client: CalaClient) -> list[Signal
         if "error" not in result:
             cala_results.append({"type": "cala_ql", "query": q, "result": result})
 
-    # Narrative market analysis via search API
-    search_q = COMMODITY_SEARCH_QUERIES.get(commodity, f"{commodity} market supply demand outlook 2025")
-    search_result = cala_client.search(search_q, return_entities=True)
-    if "error" not in search_result:
-        cala_results.append({"type": "search", "query": search_q, "result": search_result})
-
     if not cala_results:
         return []
 
