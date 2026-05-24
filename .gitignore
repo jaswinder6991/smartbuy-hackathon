@@ -1,0 +1,61 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data — Damm internal datasets are confidential, never commit
+smartbuy/data/*.csv
+smartbuy/data/*.xlsx
+smartbuy/data/*.xls
+smartbuy/data/*.parquet
+*.csv
+*.xlsx
+
+# Screenshots & debug artefacts
+*.png
+*.jpg
+*.jpeg
+smartbuy-loaded.png
+barley_analysis.png
+cala_*.png
+
+# Streamlit
+.streamlit/secrets.toml
+.playwright-mcp/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs & temp
+*.log
+/tmp/
