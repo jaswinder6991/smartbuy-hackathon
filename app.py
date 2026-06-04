@@ -44,24 +44,200 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-.rec-card { padding: 20px 28px; border-radius: 12px; margin-bottom: 16px; }
-.rec-buy     { background: #e6f4ea; border-left: 6px solid #00b050; }
-.rec-hedge   { background: #fff3e0; border-left: 6px solid #ff8c00; }
-.rec-monitor { background: #e3f2fd; border-left: 6px solid #0070c0; }
-.rec-wait    { background: #f3e5f5; border-left: 6px solid #7030a0; }
-.rec-title   { font-size: 2rem; font-weight: 800; letter-spacing: 1px; }
-.qty-card    { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px;
-               padding: 16px 20px; margin-bottom: 12px; }
-.upload-step { background: #e8f4f8; border-left: 4px solid #0070c0;
-               padding: 10px 16px; border-radius: 4px; margin-bottom: 8px; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Base ──────────────────────────────────────────────── */
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.stApp { background: #f1f5f9 !important; }
+.main .block-container { padding-top: 1.5rem !important; padding-bottom: 2rem !important; }
+
+/* ── Sidebar ───────────────────────────────────────────── */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div:first-child {
+    background: #0f172a !important;
+}
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stMarkdown,
+[data-testid="stSidebar"] .stCaption { color: #94a3b8 !important; }
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 { color: #f8fafc !important; }
+[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,0.08) !important; }
+[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #f1f5f9 !important;
+    border-radius: 8px !important;
+}
+[data-testid="stSidebar"] [data-testid="stNumberInput"] input {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #f1f5f9 !important;
+    border-radius: 8px !important;
+}
+
+/* ── Typography ────────────────────────────────────────── */
+h1 { font-weight: 900 !important; color: #0f172a !important; letter-spacing: -0.5px !important; }
+h2 { font-weight: 700 !important; color: #1e293b !important; }
+h3 { font-weight: 600 !important; color: #334155 !important; }
+
+/* ── Metrics ───────────────────────────────────────────── */
+[data-testid="metric-container"] {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 18px 22px !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
+}
+[data-testid="stMetricLabel"] {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.6px !important;
+    color: #64748b !important;
+}
+[data-testid="stMetricValue"] {
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+}
+
+/* ── Tabs ──────────────────────────────────────────────── */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    background: white !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+    border: 1px solid #e2e8f0 !important;
+    gap: 2px !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab"] {
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    color: #64748b !important;
+    padding: 8px 16px !important;
+}
+[data-testid="stTabs"] [aria-selected="true"] {
+    background: #0f172a !important;
+    color: white !important;
+}
+
+/* ── Primary button ────────────────────────────────────── */
+.stButton > button[kind="primary"] {
+    background: #C8102E !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 0.2px !important;
+    padding: 0.65rem 1.4rem !important;
+    box-shadow: 0 2px 8px rgba(200,16,46,0.3) !important;
+    transition: all 0.15s ease !important;
+}
+.stButton > button[kind="primary"]:hover {
+    background: #a50d26 !important;
+    box-shadow: 0 4px 16px rgba(200,16,46,0.4) !important;
+    transform: translateY(-1px) !important;
+}
+.stButton > button:not([kind="primary"]) {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* ── Expanders ─────────────────────────────────────────── */
+[data-testid="stExpander"] {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+}
+
+/* ── Alerts & info boxes ───────────────────────────────── */
+[data-testid="stAlert"] { border-radius: 10px !important; }
+
+/* ── DataFrame ─────────────────────────────────────────── */
+[data-testid="stDataFrame"] { border-radius: 12px !important; overflow: hidden; }
+
+/* ── Divider ───────────────────────────────────────────── */
+hr { border-color: #e2e8f0 !important; margin: 1.5rem 0 !important; }
+
+/* ── Status widget ─────────────────────────────────────── */
+[data-testid="stStatus"] {
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* ── Recommendation card ───────────────────────────────── */
+.rec-card {
+    padding: 28px 36px;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.rec-buy     { background: linear-gradient(135deg,#f0fdf4,#dcfce7); border-left:6px solid #00b050; }
+.rec-hedge   { background: linear-gradient(135deg,#fffbeb,#fef3c7); border-left:6px solid #f59e0b; }
+.rec-monitor { background: linear-gradient(135deg,#eff6ff,#dbeafe); border-left:6px solid #2563eb; }
+.rec-wait    { background: linear-gradient(135deg,#faf5ff,#ede9fe); border-left:6px solid #7c3aed; }
+.rec-action  { font-size:2.6rem; font-weight:900; letter-spacing:-0.5px; line-height:1; margin-bottom:10px; }
+.rec-buy .rec-action    { color:#00b050; }
+.rec-hedge .rec-action  { color:#f59e0b; }
+.rec-monitor .rec-action{ color:#2563eb; }
+.rec-wait .rec-action   { color:#7c3aed; }
+.rec-headline { font-size:1rem; font-weight:500; color:#334155; line-height:1.55; }
+
+/* ── Quantity cards ────────────────────────────────────── */
+.qty-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    height: 100%;
+}
+.qty-pct  { font-size:2.4rem; font-weight:900; line-height:1; margin-bottom:8px; }
+.qty-label{ font-size:0.88rem; font-weight:600; color:#334155; }
+.qty-sub  { font-size:0.76rem; color:#94a3b8; margin-top:4px; }
+
+/* ── Upload steps ──────────────────────────────────────── */
+.upload-step {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #1e40af;
+    font-size: 0.9rem;
+}
+
+/* ── Source card override ──────────────────────────────── */
+.src-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
 </style>
 """, unsafe_allow_html=True)
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.title("SmartBuy")
-    st.caption("Procurement Intelligence — Damm Hackathon")
-    st.divider()
+    st.markdown("""
+<div style="padding:8px 0 20px">
+  <div style="font-size:1.6rem;font-weight:900;color:#f8fafc;letter-spacing:-0.5px;line-height:1">
+    SmartBuy
+  </div>
+  <div style="font-size:0.68rem;font-weight:700;color:#475569;letter-spacing:1.2px;
+              text-transform:uppercase;margin-top:4px">
+    Procurement Intelligence
+  </div>
+  <div style="height:1px;background:rgba(255,255,255,0.07);margin-top:16px"></div>
+</div>
+""", unsafe_allow_html=True)
 
     commodity = st.selectbox(
         "Raw material",
@@ -74,8 +250,7 @@ with st.sidebar:
         }[x],
     )
 
-    st.divider()
-    st.subheader("Your volume (optional)")
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     annual_volume = st.number_input(
         "Annual volume (tonnes)",
         min_value=0, max_value=1_000_000, value=0, step=1000,
@@ -83,14 +258,40 @@ with st.sidebar:
     )
     annual_volume = annual_volume if annual_volume > 0 else None
 
-    st.divider()
-    st.subheader("API status")
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    run_btn = st.button("🔍 Analyse", type="primary", use_container_width=True)
+
+    st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
     llm_ok  = bool(os.getenv("OPENROUTER_API_KEY"))
     cala_ok = bool(os.getenv("CALA_API_KEY"))
-    st.write("🤖 AI (OpenRouter/OpenAI):", "✅" if llm_ok  else "❌ Missing")
-    st.write("📡 Cala.ai:",                "✅" if cala_ok else "⚠️ Optional")
+    st.markdown(f"""
+<div style="display:flex;flex-direction:column;gap:6px">
+  <div style="font-size:0.68rem;font-weight:700;color:#475569;letter-spacing:1px;
+              text-transform:uppercase;margin-bottom:4px">API Status</div>
+  <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);
+              border-radius:8px;padding:9px 12px;border:1px solid rgba(255,255,255,0.06)">
+    <div style="width:7px;height:7px;border-radius:50%;background:{'#22c55e' if llm_ok else '#ef4444'};flex-shrink:0"></div>
+    <span style="font-size:0.8rem;color:#cbd5e1;flex:1">OpenAI</span>
+    <span style="font-size:0.72rem;color:{'#22c55e' if llm_ok else '#ef4444'};font-weight:600">
+      {'Connected' if llm_ok else 'Missing'}</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);
+              border-radius:8px;padding:9px 12px;border:1px solid rgba(255,255,255,0.06)">
+    <div style="width:7px;height:7px;border-radius:50%;background:{'#22c55e' if cala_ok else '#f59e0b'};flex-shrink:0"></div>
+    <span style="font-size:0.8rem;color:#cbd5e1;flex:1">Cala.ai</span>
+    <span style="font-size:0.72rem;color:{'#22c55e' if cala_ok else '#f59e0b'};font-weight:600">
+      {'Connected' if cala_ok else 'Optional'}</span>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
-    run_btn = st.button("🔍 Analyse", type="primary", use_container_width=True)
+    st.markdown("""
+<div style="position:absolute;bottom:24px;left:0;right:0;padding:0 24px">
+  <div style="font-size:0.68rem;color:#334155;text-align:center">
+    Damm × Engineering HUB Hackathon
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 # Initialise Cala client once (used across multiple tabs)
 cala = CalaClient()
@@ -106,20 +307,51 @@ tab_signal, tab_graph, tab_dataset, tab_cala = st.tabs([
 # ═══════════════════════════════════════════════════════════════════════════════
 # TAB 1 — Signal Analysis
 # ═══════════════════════════════════════════════════════════════════════════════
+_commodity_icon = {"barley":"🌾","aluminium":"🔩","pet":"🧴","energy":"⚡"}
+
 with tab_signal:
-    st.title(f"SmartBuy — {commodity.capitalize()}")
-    st.caption("Buy · Wait · Hedge · Monitor — powered by live market signals + AI")
+    st.markdown(f"""
+<div style="margin-bottom:24px">
+  <div style="font-size:0.72rem;font-weight:700;color:#C8102E;text-transform:uppercase;
+              letter-spacing:1.2px;margin-bottom:6px">Procurement Intelligence</div>
+  <div style="font-size:2rem;font-weight:900;color:#0f172a;letter-spacing:-0.5px;line-height:1">
+    {_commodity_icon.get(commodity,'📦')} {commodity.capitalize()}
+  </div>
+  <div style="color:#64748b;font-size:0.88rem;margin-top:6px">
+    Real-time signal analysis &nbsp;·&nbsp; {date.today().strftime('%d %B %Y')}
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
     if not run_btn:
-        st.info("Select a raw material and click **🔍 Analyse** to run the full pipeline.")
         st.markdown("""
-**Pipeline:**
-1. Live price data (yfinance) → momentum, volatility, 52-week range
-2. CFTC Commitments of Traders → "smart money" hedge fund positioning
-3. Cala.ai Knowledge API → recent news, market intelligence
-4. Signal scoring → weighted aggregate score
-5. AI recommendation → BUY / WAIT / HEDGE / MONITOR + quantity + timing
-        """)
+<div style="background:white;border:1px solid #e2e8f0;border-radius:18px;padding:48px 40px;
+            text-align:center;margin-top:16px;box-shadow:0 2px 12px rgba(0,0,0,0.04)">
+  <div style="font-size:2.5rem;margin-bottom:16px">📊</div>
+  <div style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-bottom:8px">Ready to analyse</div>
+  <div style="color:#64748b;font-size:0.9rem;max-width:440px;margin:0 auto 28px;line-height:1.6">
+    Select a commodity in the sidebar and click <b>Analyse</b> to run the full pipeline
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:400px;margin:0 auto;text-align:left">
+    <div style="background:#f8fafc;border-radius:10px;padding:10px 16px;font-size:0.84rem;color:#475569;
+                border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px">
+      <span>📈</span><span><b>Yahoo Finance</b> — live futures prices & momentum</span>
+    </div>
+    <div style="background:#f8fafc;border-radius:10px;padding:10px 16px;font-size:0.84rem;color:#475569;
+                border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px">
+      <span>📋</span><span><b>CFTC COT</b> — hedge fund smart money positioning</span>
+    </div>
+    <div style="background:#f8fafc;border-radius:10px;padding:10px 16px;font-size:0.84rem;color:#475569;
+                border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px">
+      <span>🔷</span><span><b>Cala.ai</b> — supply chain knowledge graph signals</span>
+    </div>
+    <div style="background:#f8fafc;border-radius:10px;padding:10px 16px;font-size:0.84rem;color:#475569;
+                border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px">
+      <span>🤖</span><span><b>OpenAI</b> — recommendation narrative & analysis</span>
+    </div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
     else:
         with st.status("Running analysis pipeline...", expanded=True) as status:
             st.write("📈 Fetching market price data...")
@@ -174,54 +406,65 @@ with tab_signal:
         # ── Recommendation card ───────────────────────────────────────────────
         rec_class = {"BUY NOW": "rec-buy", "HEDGE": "rec-hedge",
                      "MONITOR": "rec-monitor", "WAIT": "rec-wait"}.get(recommendation, "rec-monitor")
+        headline  = ai_result.get("headline", qty_rec.rationale)
+        conf      = ai_result.get("confidence", "N/A")
+        conf_color= {"HIGH":"#22c55e","MEDIUM":"#f59e0b","LOW":"#ef4444"}.get(conf,"#94a3b8")
+        unit      = price_stats.get("unit", "")
+        price_str = f"{current_price:,.0f} {unit}" if current_price else "—"
+        action_str= ai_result.get("action", "")
 
-        col1, col2, col3, col4 = st.columns([2.5, 1, 1, 1])
+        col1, col2 = st.columns([3, 2])
         with col1:
-            headline = ai_result.get("headline", qty_rec.rationale)
             st.markdown(f"""
 <div class="rec-card {rec_class}">
-  <div class="rec-title">{recommendation}</div>
-  <div style="font-size:1.05rem; margin-top:6px; color:#333">{headline}</div>
+  <div class="rec-action">{recommendation}</div>
+  <div class="rec-headline">{headline}</div>
+  {f'<div style="margin-top:12px;font-size:0.82rem;color:#475569;font-weight:500">→ {action_str}</div>' if action_str else ''}
 </div>""", unsafe_allow_html=True)
+
         with col2:
-            st.metric("Signal Score", f"{agg_score:+.2f}")
-            conf = ai_result.get("confidence", "N/A")
-            icon = {"HIGH": "🟢", "MEDIUM": "🟡", "LOW": "🔴"}.get(conf, "⚪")
-            st.metric("Confidence", f"{icon} {conf}")
-        with col3:
-            st.metric("Execute by", qty_rec.execute_by.strftime("%d %b"))
-            st.metric("Review by",  qty_rec.review_by.strftime("%d %b"))
-        with col4:
-            st.metric("Contract", qty_rec.contract_type)
-            if current_price:
-                unit = price_stats.get('unit', '')
-                st.metric("Price now", f"{current_price:,.0f} {unit}")
+            m1, m2 = st.columns(2)
+            m1.metric("Signal Score", f"{agg_score:+.2f}")
+            m2.metric("Confidence", conf, delta=None)
+            m3, m4 = st.columns(2)
+            m3.metric("Execute by", qty_rec.execute_by.strftime("%d %b"))
+            m4.metric("Price now", price_str)
+            m5, m6 = st.columns(2)
+            m5.metric("Contract", qty_rec.contract_type)
+            m6.metric("Review by", qty_rec.review_by.strftime("%d %b"))
 
         # ── Quantity recommendation ───────────────────────────────────────────
-        st.subheader("Quantity & Timing")
+        st.markdown("<div style='font-size:1rem;font-weight:700;color:#1e293b;margin:8px 0 12px'>Quantity & Timing</div>",
+                    unsafe_allow_html=True)
         q1, q2, q3 = st.columns(3)
+        pct  = int(qty_rec.buy_pct_of_quarter * 100)
+        pct2 = int(qty_rec.hedge_pct_of_quarter * 100)
+        pct3 = int(qty_rec.defer_pct_of_quarter * 100)
+        vol  = f"<div style='font-size:0.8rem;color:#94a3b8;margin-top:2px'>{qty_rec.volume_tonnes:,} tonnes</div>" if qty_rec.volume_tonnes else ""
+        vol2 = f"<div style='font-size:0.8rem;color:#94a3b8;margin-top:2px'>{qty_rec.hedge_volume_tonnes:,} tonnes</div>" if qty_rec.hedge_volume_tonnes else ""
+
         with q1:
-            pct = int(qty_rec.buy_pct_of_quarter * 100)
-            vol = f" ({qty_rec.volume_tonnes:,} t)" if qty_rec.volume_tonnes else ""
-            st.markdown(f"""<div class="qty-card">
-<div style="font-size:1.6rem;font-weight:800;color:#00b050">{pct}%{vol}</div>
-<div style="color:#555;font-size:0.9rem">Buy <b>now</b> (spot or short forward)</div>
-<div style="color:#888;font-size:0.82rem;margin-top:4px">of next quarter's volume</div>
+            st.markdown(f"""
+<div class="qty-card" style="border-top:4px solid #00b050">
+  <div class="qty-pct" style="color:#00b050">{pct}%</div>
+  {vol}
+  <div class="qty-label">Buy now</div>
+  <div class="qty-sub">Spot or short forward · this quarter</div>
 </div>""", unsafe_allow_html=True)
         with q2:
-            pct2 = int(qty_rec.hedge_pct_of_quarter * 100)
-            vol2 = f" ({qty_rec.hedge_volume_tonnes:,} t)" if qty_rec.hedge_volume_tonnes else ""
-            st.markdown(f"""<div class="qty-card">
-<div style="font-size:1.6rem;font-weight:800;color:#ff8c00">{pct2}%{vol2}</div>
-<div style="color:#555;font-size:0.9rem">Hedge via <b>{qty_rec.hedge_horizon_weeks}w forward</b></div>
-<div style="color:#888;font-size:0.82rem;margin-top:4px">of next quarter's volume</div>
+            st.markdown(f"""
+<div class="qty-card" style="border-top:4px solid #f59e0b">
+  <div class="qty-pct" style="color:#f59e0b">{pct2}%</div>
+  {vol2}
+  <div class="qty-label">Hedge via {qty_rec.hedge_horizon_weeks}w forward</div>
+  <div class="qty-sub">Lock in price · {qty_rec.contract_type}</div>
 </div>""", unsafe_allow_html=True)
         with q3:
-            pct3 = int(qty_rec.defer_pct_of_quarter * 100)
-            st.markdown(f"""<div class="qty-card">
-<div style="font-size:1.6rem;font-weight:800;color:#7030a0">{pct3}%</div>
-<div style="color:#555;font-size:0.9rem">Defer — review on <b>{qty_rec.review_by.strftime('%d %b')}</b></div>
-<div style="color:#888;font-size:0.82rem;margin-top:4px">of next quarter's volume</div>
+            st.markdown(f"""
+<div class="qty-card" style="border-top:4px solid #7c3aed">
+  <div class="qty-pct" style="color:#7c3aed">{pct3}%</div>
+  <div class="qty-label">Defer</div>
+  <div class="qty-sub">Review on {qty_rec.review_by.strftime('%d %b')}</div>
 </div>""", unsafe_allow_html=True)
 
         if qty_rec.estimated_saving_pct and qty_rec.estimated_saving_pct > 0:
@@ -244,8 +487,9 @@ with tab_signal:
 
         st.divider()
 
-        # ── Price chart + signal dashboard ───────────────────────────────────
+        # ── Price chart + Data source cards ──────────────────────────────────
         left, right = st.columns([3, 2])
+
         with left:
             st.subheader("Price Chart (12 months)")
             dates  = price_stats.get("dates", [])
@@ -261,7 +505,7 @@ with tab_signal:
                     fig.add_trace(go.Scatter(x=dates, y=ma, mode="lines",
                                              line=dict(color="orange", width=1.5, dash="dot"),
                                              name="20-day MA"))
-                fig.update_layout(height=300, margin=dict(l=0,r=0,t=20,b=0),
+                fig.update_layout(height=320, margin=dict(l=0,r=0,t=20,b=0),
                                    yaxis_title=price_stats.get("unit",""),
                                    legend=dict(orientation="h", y=1.1),
                                    plot_bgcolor="white")
@@ -270,16 +514,135 @@ with tab_signal:
                 st.warning("Price data unavailable.")
 
         with right:
-            st.subheader("Signal Dashboard")
-            icons = {"bullish":"🟢","bearish":"🔴","neutral":"⚪","warning":"🟡","opportunity":"🔵"}
-            st.caption("Market signals")
-            for sig in signals:
-                st.markdown(f"{icons.get(sig.direction,'⚪')} **{sig.name}**  \n{sig.label}")
+            st.subheader("Data Sources")
+
+            _icons = {"bullish":"🟢","bearish":"🔴","neutral":"⚪","warning":"🟡","opportunity":"🔵"}
+
+            def _score_bar(score: float) -> str:
+                """Mini HTML score bar: red←|→green centred at 0."""
+                pct   = int(abs(score) * 50)
+                color = "#00b050" if score >= 0 else "#c00000"
+                side  = "left" if score < 0 else "right"
+                return (
+                    f"<div style='display:flex;align-items:center;gap:6px;margin:2px 0'>"
+                    f"<div style='width:80px;height:7px;background:#eee;border-radius:4px;position:relative'>"
+                    f"<div style='position:absolute;{side}:50%;width:{pct}px;height:7px;"
+                    f"background:{color};border-radius:4px'></div></div>"
+                    f"<span style='font-size:0.78rem;color:{color};font-weight:700'>{score:+.2f}</span>"
+                    f"</div>"
+                )
+
+            def _source_card(icon, title, subtitle, sig_list):
+                rows = "".join(
+                    f"<div style='display:flex;justify-content:space-between;align-items:flex-start;"
+                    f"padding:4px 0;border-bottom:1px solid #f0f0f0'>"
+                    f"<div style='font-size:0.82rem'>{_icons.get(s.direction,'⚪')} <b>{s.name}</b><br>"
+                    f"<span style='color:#666;font-size:0.76rem'>{s.label[:70]}</span></div>"
+                    f"{_score_bar(s.score)}</div>"
+                    for s in sig_list
+                )
+                return f"""
+<div style='background:#f8f9fa;border:1px solid #e0e0e0;border-radius:10px;
+            padding:14px 16px;margin-bottom:10px'>
+  <div style='font-size:0.72rem;font-weight:700;color:#999;letter-spacing:0.8px;
+              text-transform:uppercase;margin-bottom:2px'>{icon} {title}</div>
+  <div style='font-size:0.8rem;color:#555;margin-bottom:8px'>{subtitle}</div>
+  {rows}
+</div>"""
+
+            # ── Yahoo Finance card ────────────────────────────────────────────
+            ticker  = COMMODITY_CONFIG[commodity]["ticker"]
+            unit    = price_stats.get("unit", "")
+            price_s = f"{current_price:,.0f} {unit}" if current_price else "N/A"
+            yf_sigs = [s for s in signals if s.name not in ["COT — Managed Money"]]
+            st.markdown(
+                _source_card("📈", "Yahoo Finance",
+                             f"{ticker} · {price_s} · Updated daily",
+                             yf_sigs),
+                unsafe_allow_html=True,
+            )
+
+            # ── CFTC card ─────────────────────────────────────────────────────
+            cot_sigs = [s for s in signals if s.name == "COT — Managed Money"]
+            cot_sub  = "No COT data for this commodity"
+            if cot_data and "error" not in cot_data and cot_data.get("mm_net_pct") is not None:
+                mm   = cot_data["mm_net_pct"]
+                chg  = cot_data.get("mm_net_pct_change")
+                date_s = cot_data.get("report_date", "N/A")
+                cot_sub = (f"Report: {date_s} · MM net long: {mm:+.1f}%"
+                           + (f" ({chg:+.1f}pp wk)" if chg else ""))
+            st.markdown(
+                _source_card("📋", "CFTC Commitments of Traders",
+                             cot_sub, cot_sigs),
+                unsafe_allow_html=True,
+            )
+
+            # ── Cala card ─────────────────────────────────────────────────────
             if cala_signals:
-                st.markdown("---")
-                st.caption("🔷 Cala knowledge graph signals")
-                for sig in cala_signals:
-                    st.markdown(f"{icons.get(sig.direction,'⚪')} **{sig.name}**  \n{sig.label}")
+                from data.cala_signal_extractor import COMMODITY_QL_QUERIES
+                ql_qs   = COMMODITY_QL_QUERIES.get(commodity, [])
+                ql_text = " · ".join(f"<code>{q}</code>" for q in ql_qs)
+                st.markdown(
+                    _source_card("🔷", "Cala Knowledge Graph",
+                                 f"Queries: {ql_text}",
+                                 cala_signals),
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    "<div style='background:#f8f9fa;border:1px solid #e0e0e0;border-radius:10px;"
+                    "padding:14px 16px;margin-bottom:10px;color:#999;font-size:0.85rem'>"
+                    "🔷 <b>Cala Knowledge Graph</b><br>No signals returned (API may be slow)</div>",
+                    unsafe_allow_html=True,
+                )
+
+        # ── Signal contribution bar chart ─────────────────────────────────────
+        st.subheader("Signal Contributions to Score")
+        total_w = sum(s.weight for s in all_signals) or 1
+        contrib = [(s.name, s.score * s.weight / total_w,
+                    "#0070c0" if s in cala_signals else "#555555") for s in all_signals]
+        contrib.sort(key=lambda x: x[1])
+
+        bar_fig = go.Figure()
+        bar_fig.add_trace(go.Bar(
+            x=[c[1] for c in contrib],
+            y=[c[0] for c in contrib],
+            orientation="h",
+            marker_color=[("#00b050" if c[1] >= 0 else "#c00000") for c in contrib],
+            marker_line_width=0,
+            text=[f"{c[1]:+.3f}" for c in contrib],
+            textposition="outside",
+            textfont=dict(size=11),
+        ))
+        bar_fig.add_vline(x=0, line_width=1.5, line_color="#333")
+        bar_fig.add_vrect(x0=0.40, x1=1.0,  fillcolor="#00b050", opacity=0.05, line_width=0)
+        bar_fig.add_vrect(x0=0.15, x1=0.40, fillcolor="#ff8c00", opacity=0.05, line_width=0)
+        bar_fig.add_vrect(x0=-0.10, x1=0.15,fillcolor="#0070c0", opacity=0.05, line_width=0)
+        bar_fig.add_vrect(x0=-1.0, x1=-0.10,fillcolor="#7030a0", opacity=0.05, line_width=0)
+        bar_fig.add_annotation(x=0.70, y=1.06, xref="x", yref="paper",
+                               text="BUY NOW", showarrow=False,
+                               font=dict(size=10, color="#00b050"))
+        bar_fig.add_annotation(x=0.27, y=1.06, xref="x", yref="paper",
+                               text="HEDGE", showarrow=False,
+                               font=dict(size=10, color="#ff8c00"))
+        bar_fig.add_annotation(x=0.025, y=1.06, xref="x", yref="paper",
+                               text="MONITOR", showarrow=False,
+                               font=dict(size=10, color="#0070c0"))
+        bar_fig.add_annotation(x=-0.55, y=1.06, xref="x", yref="paper",
+                               text="WAIT", showarrow=False,
+                               font=dict(size=10, color="#7030a0"))
+        bar_fig.update_layout(
+            height=max(280, len(all_signals) * 32 + 60),
+            margin=dict(l=0, r=60, t=40, b=0),
+            xaxis=dict(title="Weighted contribution to aggregate score",
+                       range=[-0.5, 0.6], zeroline=False, showgrid=True,
+                       gridcolor="#f0f0f0"),
+            yaxis=dict(tickfont=dict(size=11)),
+            plot_bgcolor="white",
+            showlegend=False,
+        )
+        st.plotly_chart(bar_fig, use_container_width=True)
+        st.caption("Green = bullish (buy urgency) · Red = bearish (wait) · Shaded zones show recommendation thresholds · 🔷 Cala signals shown in blue labels above")
 
         st.divider()
 
@@ -305,30 +668,6 @@ with tab_signal:
             if risk:
                 st.subheader("Key Risk")
                 st.warning(risk)
-
-        # ── COT detail ────────────────────────────────────────────────────────
-        if cot_data and "error" not in cot_data and cot_data.get("mm_net_pct") is not None:
-            with st.expander("COT — Smart Money Positioning (CFTC)", expanded=False):
-                st.caption(f"CFTC Disaggregated Futures · Report date: {cot_data.get('report_date','N/A')}")
-                c1,c2,c3,c4 = st.columns(4)
-                c1.metric("MM Net Long %", f"{cot_data['mm_net_pct']:+.1f}%")
-                c2.metric("Week Change", f"{cot_data.get('mm_net_pct_change',0):+.1f}pp" if cot_data.get('mm_net_pct_change') else "N/A")
-                c3.metric("MM Long",  f"{cot_data['mm_long']:,}")
-                c4.metric("MM Short", f"{cot_data['mm_short']:,}")
-
-        if cala_news:
-            with st.expander("Cala.ai Market Intelligence", expanded=False):
-                st.markdown(cala_news)
-
-        with st.expander("Data Sources", expanded=False):
-            src = [
-                {"Source":"yfinance","Data":f"{COMMODITY_CONFIG[commodity]['ticker']} futures","Frequency":"Daily","How used":"Price signals"},
-                {"Source":"CFTC COT","Data":"Managed money net positions","Frequency":"Weekly","How used":"Smart money signal"},
-                {"Source":"Cala.ai","Data":"Knowledge graph query (supply, demand, geo risk, market structure)","Frequency":"Real-time","How used":"4 intelligence signals directly in recommendation engine"},
-                {"Source":"OpenAI gpt-4o-mini","Data":"Signal classification from Cala structured data","Frequency":"On demand","How used":"Converts Cala knowledge results into scored signals"},
-                {"Source":"OpenAI gpt-4o","Data":"LLM reasoning over all signals","Frequency":"On demand","How used":"Natural language recommendation + historical analogue"},
-            ]
-            st.dataframe(pd.DataFrame(src), use_container_width=True, hide_index=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
